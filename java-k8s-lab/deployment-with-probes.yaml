@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-app-with-probes
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: java-app-probes
+  template:
+    metadata:
+      labels:
+        app: java-app-probes
+    spec:
+      containers:
+      - name: java-app-container
+        image: gfiamon/my-java-app:1.0   # ← Use your actual username
+        ports:
+        - containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 15   # Wait 15s after container starts
+          periodSeconds: 10         # Check every 10 seconds
+          timeoutSeconds: 5         # Wait max 5s for response
+          failureThreshold: 3       # 3 failures = unhealthy
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
