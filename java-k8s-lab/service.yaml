@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-app-service
+spec:
+  type: NodePort          # Makes it accessible from outside
+  selector:
+    app: java-app         # Finds pods with this label
+  ports:
+    - protocol: TCP
+      port: 80            # Service port (internal)
+      targetPort: 8080    # Pod port (where your Java app runs)
+      nodePort: 30080     # External port (for your browser)
